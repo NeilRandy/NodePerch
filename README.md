@@ -1,65 +1,27 @@
-<h2 align="center">
-  <a href="https://github.com/NeilRandy/NodePerch/releases">⬇ 下载 Windows 版 · 协作预览版</a>
-</h2>
-<p align="center">
-  使用说明适用 v0.5.0-preview.31 · Windows x64 · 非商业许可<br>
-  <a href="#安装与连接">安装与连接</a> ·
-  <a href="使用说明.md">使用说明</a> ·
-  <a href="协作使用指南.md">协作指南</a> ·
-  <a href="https://github.com/NeilRandy/NodePerch/releases">全部版本</a>
-</p>
+# NodePerch
 
-![NodePerch：默认两秒采样、十分钟历史曲线、多机总览与主机协作](images/hero.png)
+NodePerch 0.5.0 在 Windows 上通过 SSH 查看多台工作站的资源占用，协调共享主机的使用。
 
-![历史性能曲线：查看 CPU、GPU 最近十分钟的变化，切换主机直接读取缓存](images/history.png)
+**[下载 Windows x64](https://github.com/NeilRandy/NodePerch/releases/download/v0.5.0/NodePerch-0.5.0-win-x64.zip)** · [发行说明与校验](https://github.com/NeilRandy/NodePerch/releases/tag/v0.5.0) · [使用指南](docs/公开使用说明.md) · [协作指南](docs/协作使用指南.md)
 
-![多机总览：CPU、GPU 独立面板与时间轴，直接查看当前使用者和下一位](images/overview.png)
+[![四台实验室演示主机的总览卡片。每张包含 CPU、GPU 曲线和可用容量，名称旁标明使用、排队或空闲状态。](images/hero.png)](images/hero.png)
 
-![到号后可开始使用，取消排队位于本人申请行右侧](images/collaboration.png)
+[![CPU 和 GPU 实采曲线及内存、显存读数。最近十分钟视窗，采样间隔可选 2、5 或 10 秒。](images/history.png)](images/history.png)
 
-![按主机保留留言草稿与未读提示，输入 @ 选择提醒对象](images/messages.png)
+[![Windows 与 Linux 的进程列表及展开的应用组，显示可复用的原生应用图标。](images/icons.png)](images/icons.png)
 
-![添加主机：选择已有 SSH 配置，或手动填写连接信息](images/connect.png)
+[![共享主机协作。使用登记、排队叫号、预计时长、同一主机的留言与成员提醒。](images/collaboration.png)](images/collaboration.png)
 
-<sub>详情、总览、排队和留言截图来自 preview.31 的模拟主机。历史曲线和添加主机的示意图来自 preview.14。</sub>
+[![SSH 主机管理。选择已有别名，或手动添加连接，首次可核对 SSH 主机指纹。](images/connect.png)](images/connect.png)
 
-## 安装与连接
+[![同一台主机的浅色和深色详情，对照性能曲线和进程列表。](images/themes.png)](images/themes.png)
 
-1. **下载并完整解压** [Windows 运行包](https://github.com/NeilRandy/NodePerch/releases)，双击 `NodePerch.exe`。
-2. **添加主机**：选择 SSH 别名，或填写地址、用户名、端口和私钥路径。
-3. **检查登录**：首次连接可点“检查 SSH 登录”，核实主机指纹并完成登录，输入 `exit` 返回看板。
-4. **开始查看**：点击“添加并连接”。持续采集需要密钥或 SSH agent 免交互登录。
+四台演示主机使用匿名化实采回放，包含 RTX 5080 采样和本地 GPU 测试任务。进程读数、协作和连接信息为演示内容。应用标志仅出现在程序窗口内，相关权利归各权利人。[素材与采样说明](docs/素材与采样.md)
 
-> 更新前请先从托盘退出旧版，否则会唤回旧窗口。GitHub 自动生成的 **Source code** 和 **Code → Download ZIP** 只有本仓库的介绍资料，不能运行程序。下载后可用同一发行页的 SHA-256 文件校验，见 [全部版本](https://github.com/NeilRandy/NodePerch/releases)。
+## 文档与开发
 
-| 位置 | 要求 |
-| --- | --- |
-| 本机 | 64 位 Windows、.NET Framework 4.8、OpenSSH 客户端 |
-| Linux 主机 | SSH 服务、登录权限、`/usr/bin/python3` |
-| Windows 主机 | SSH 服务、登录权限、PowerShell 5.1 |
-| NVIDIA GPU 指标 | 远端可执行 `nvidia-smi`；没有支持的显卡仍可查看 CPU 和内存 |
+Windows 客户端使用 C#、WPF 和 .NET Framework 4.8，通过 OpenSSH 连接 Windows 与 Linux。两端共享客户端图标缓存，重启后按远端确认的图标版本复用本地资源。
 
-本机无需 Python，远端无需常驻监控服务。软件不保存密码或私钥内容，编辑连接时可选择是否同步修改 SSH 配置。
+关闭窗口可收起到托盘，后台继续采样。
 
-## 开始协作
-
-连接主机后，点击“协作排队” → 保存昵称 → 启用此主机协作，即可在主窗口内切换排队和留言。轮到自己时点击“开始使用”，要退出队列则点击自己申请行末的“取消排队”。默认自动准备共享目录，不同 SSH 账号可能需要管理员配置目录权限；托盘提醒由本人选择开启，默认关闭。
-
-这是整机使用登记与协调功能，不会限制他人登录或运行任务。留言对房间成员可见，指定成员只决定提醒对象。昵称尚不具备严格身份认证，适合相互信任的团队。[查看协作规则与权限说明 →](协作使用指南.md)
-
-## 日常使用与反馈
-
-- 点“×”收起到托盘并继续采样；托盘菜单中的“退出”才会彻底关闭。
-- 原有主机与主题设置可沿用；暂停、编辑连接、进程筛选和留言清理见[使用说明](使用说明.md)。
-- 本仓库只提供下载入口、介绍图片和用户文档，不公开项目源码。
-- 遇到问题可[提交 Issue](https://github.com/NeilRandy/NodePerch/issues)，附版本、远端系统、操作步骤和错误文字。请勿上传密码、私钥或个人 SSH 配置，截图请遮盖私人信息。
-
-本次新增功能与修复见[版本记录](CHANGELOG.md)。
-
-## 署名与许可
-
-Copyright © 2026 **RandyNeil**。
-
-NodePerch 采用**非商业许可**。个人学习、非商业教学与科研可免费使用；免费转发完整原版时须保留署名和许可。商业使用、商业集成、收费部署，以及向本人或所在课题组以外分发修改版，需要作者另行书面授权。
-
-具体以 [LICENSE.txt](LICENSE.txt) 为准。如需讨论授权，可先在仓库提出请求；公开留言本身不代表已获得授权。
+[使用指南](docs/公开使用说明.md) · [协作指南](docs/协作使用指南.md) · [工程架构](ARCHITECTURE.md) · [构建与测试](docs/development.md) · [MIT License](LICENSE.txt) · [第三方声明](THIRD-PARTY-NOTICES.md) · [版本记录](CHANGELOG.md)
